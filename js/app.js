@@ -166,7 +166,7 @@
   }
 
   function legende() {
-    const motif = (t) => h('svg', { 'aria-hidden': 'true' }, h('rect', { width: '100%', height: '100%', fill: `url(#m-${t})` }));
+    const motif = (t) => h('svg', { class: 'logo', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: M.LOGOS[t] }));
     $('legende').replaceChildren(
       ...Object.entries(M.TYPES).map(([t, nom]) => h('button', {
         type: 'button', 'aria-pressed': String(S.filtre.types.includes(t)),
@@ -222,8 +222,8 @@
   function echantillon(docs) {
     const l = 24, max = 24, vus = docs.slice(0, max), w = vus.length * l;
     return h('svg', { class: 'echantillon', viewBox: `-1 -1 ${w + 2} 36`, width: w + 2, 'aria-hidden': 'true', preserveAspectRatio: 'xMinYMid meet' },
-      vus.map((d, i) => h('g', {}, ...['fond', null, 'trait'].map((c) =>
-        h('rect', { class: c, x: i * l, width: l, height: 34, fill: c ? null : `url(#m-${d.type})` })))));
+      vus.map((d, i) => h('g', {}, ...['fond', 'trait'].map((c) => h('rect', { class: c, x: i * l, width: l, height: 34 })),
+        h('path', { class: 'logo', d: M.LOGOS[d.type], transform: `translate(${i * l + 3.6} 8.6) scale(.7)` }))));
   }
 
   const trier = (docs) => [...docs].sort((a, b) =>
@@ -299,7 +299,7 @@
     const montrer = (id) => (e) => { const a = e.currentTarget.closest('.cavite').querySelector('.expose'); if (a) V.viser(a, id); };
     return h('li', { class: 'doc', id: 'd-' + d.id, onpointerenter: montrer(d.id), onpointerleave: montrer(null), onfocusin: montrer(d.id) },
       h('button', { type: 'button', class: 'doc-ouvrir', onclick: () => ouvrirDoc(d) },
-        h('svg', { class: 'caillou', viewBox: '0 0 54 42', 'aria-hidden': 'true' }, h('path', { class: 'fond', d: forme }), h('path', { d: forme, fill: `url(#m-${d.type})`, opacity: 0.7 })),
+        h('svg', { class: 'caillou', viewBox: '0 0 54 42', 'aria-hidden': 'true' }, h('path', { class: 'fond', d: forme }), h('path', { class: 'logo', d: M.LOGOS[d.type], transform: 'translate(15 9)' })),
         h('span', {}, h('span', { class: 'doc-titre' }, d.titre),
           h('span', { class: 'doc-info' }, h('span', {}, M.TYPES[d.type]),
             d.fichier ? h('span', {}, [M.extension(d.fichier.nom).toUpperCase(), M.taille(d.fichier.taille)].filter(Boolean).join(', ')) : h('span', {}, 'Lien vers ' + new URL(M.lienSur(d.url) || 'https://lien.invalide').hostname),

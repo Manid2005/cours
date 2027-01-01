@@ -72,20 +72,15 @@
     return s.x;
   }
 
-  /* Motifs des cartes géologiques, en textures. */
+  /* Logos des types de documents, en textures. */
   const textures = {};
   function motif(type) {
     if (textures[type]) return textures[type];
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128);
-    g.strokeStyle = g.fillStyle = '#1d1a33'; g.lineWidth = 5; g.beginPath();
-    const ligne = (...p) => { g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); };
-    if (type === 'cours') { ligne(0, 32, 128, 32); ligne(0, 96, 128, 96); ligne(32, 32, 32, 96); ligne(96, 96, 96, 128); ligne(96, 0, 96, 32); }
-    else if (type === 'td') for (const [x, y] of [[32, 32], [96, 32], [0, 96], [64, 96], [128, 96]]) { g.moveTo(x + 9, y); g.arc(x, y, 9, 0, 6.3); }
-    else if (type === 'tp') for (const [x, y] of [[32, 32], [96, 96]]) { ligne(x - 18, y, x + 18, y); ligne(x, y - 18, x, y + 18); }
-    else if (type === 'projet') for (let i = -128; i <= 128; i += 42.667) ligne(i, 128, i + 128, 0);
-    else if (type === 'examen') for (const y of [32, 96]) { g.moveTo(0, y); g.bezierCurveTo(21, y - 30, 43, y - 30, 64, y); g.bezierCurveTo(85, y + 30, 107, y + 30, 128, y); }
-    type === 'td' ? g.fill() : g.stroke();
+    g.strokeStyle = '#1d1a33'; g.lineWidth = 2; g.lineJoin = g.lineCap = 'round';
+    const logo = new Path2D(window.Modele.LOGOS[type]);
+    g.translate(16, 16); g.scale(4, 4); g.stroke(logo);
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     return (textures[type] = t);

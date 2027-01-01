@@ -10,6 +10,15 @@
     examen: 'Examen',
   };
 
+  /* Logos des types, tracés sur une grille de 24 : livre, crayon, fiole, fusée, copie notée. */
+  const LOGOS = {
+    cours: 'M12 6.5C9.5 4.6 6.3 4.2 2.5 4.5V18.5C6.3 18.2 9.5 18.6 12 20.5C14.5 18.6 17.7 18.2 21.5 18.5V4.5C17.7 4.2 14.5 4.6 12 6.5ZM12 6.5V20.5',
+    td: 'M3.5 20.5L4.8 15.2L16 4L20 8L8.8 19.2ZM13.5 6.5L17.5 10.5M4.8 15.2L8.8 19.2',
+    tp: 'M8.5 3H15.5M10 3V9.5L4.2 18.6C3.5 19.8 4.2 21 5.6 21H18.4C19.8 21 20.5 19.8 19.8 18.6L14 9.5V3M7 15H17',
+    projet: 'M12 2.5C15.5 5 16.8 8.8 16 15.5H8C7.2 8.8 8.5 5 12 2.5ZM8 11L4.5 14.5V19L8 15.5M16 11L19.5 14.5V19L16 15.5M10 18.5V21M14 18.5V21M12 8V10.5',
+    examen: 'M5 2.5H15L19.5 7V21.5H5ZM15 2.5V7H19.5M8.5 14L11 16.5L16 11',
+  };
+
   const uid = () => {
     const a = crypto.getRandomValues(new Uint8Array(6));
     return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -161,7 +170,7 @@
   }
 
   window.Modele = {
-    TYPES, uid, vide, normaliser, modules, trouverModule, trouverDoc, docsDe, separer, fusionner,
+    TYPES, LOGOS, uid, vide, normaliser, modules, trouverModule, trouverDoc, docsDe, separer, fusionner,
     filtrer, devinerType, extension, titreDepuis, chemin, lienSur, taille, deplacer,
   };
 })();

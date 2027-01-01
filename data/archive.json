@@ -1,5 +1,52 @@
 {
  "version": 1,
- "profil": { "nom": "Manid Aouali", "bio": "", "github": "", "linkedin": "", "email": "", "photo": "", "cv": null },
- "niveaux": []
+ "profil": {
+  "nom": "Manid Aouali",
+  "bio": "Je suis actuellement étudiant en L3 Informatique et Applications à l’Université Paris Cité. Passionné par les réseaux informatiques et la cybersécurité, je mets à votre disposition cette plateforme d’archivage et de partage de documents afin de faciliter leur consultation et leur conservation",
+  "github": "https://github.com/Manid2005",
+  "linkedin": "https://www.linkedin.com/in/aouali-manid-8b265629b/",
+  "email": "manidaouali1@gmail.com",
+  "photo": "",
+  "cv": null
+ },
+ "niveaux": [
+  {
+   "annee": "2026-2027",
+   "id": "842ce6eb510f",
+   "nom": "L3",
+   "semestres": [
+    {
+     "id": "0606741d1162",
+     "nom": "S1",
+     "modules": [
+      {
+       "id": "b5c2c6864a31",
+       "nom": "Algorithmique avancée",
+       "docs": []
+      },
+      {
+       "id": "4545f3e9de8e",
+       "nom": "Bases de données avancées",
+       "docs": []
+      },
+      {
+       "id": "8706e917adf3",
+       "nom": "Génie Logiciel",
+       "docs": []
+      },
+      {
+       "id": "6578e40d0f43",
+       "nom": "Programmation avancée et applications",
+       "docs": []
+      },
+      {
+       "id": "6c830045a8d5",
+       "nom": "Réseaux",
+       "docs": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

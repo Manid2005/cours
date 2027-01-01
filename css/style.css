@@ -43,7 +43,10 @@ a { color: inherit; text-underline-offset: .2em; }
 #legende { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
 #legende button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 7px 9px; white-space: nowrap; }
 #legende button:focus-visible { outline-offset: -3px; }
-#legende svg { width: 30px; height: 20px; background: var(--craie); outline: 1.5px solid var(--encre); }
+#legende svg { width: 24px; height: 24px; flex: none; }
+.logo { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.caillou .logo, .echantillon .logo { stroke: var(--encre); stroke-width: 2; }
+.sombre .caillou .logo { stroke: var(--craie); }
 #legende button[aria-pressed=true] { background: var(--encre); color: var(--craie); }
 #outils { margin-left: auto; display: flex; gap: 8px; flex: none; }
 
