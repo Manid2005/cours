@@ -164,7 +164,15 @@ a { color: inherit; text-underline-offset: .2em; }
 .ammonite .paroi { fill: var(--craie); stroke: var(--encre); stroke-width: 1.6; stroke-linejoin: round; }
 .ammonite .grain { opacity: .5; }
 .vitrine { display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 20px 50px; align-items: center; }
-.vitrine > ul:only-child { grid-column: 1 / -1; }
+.vitrine > .rayons:only-child { grid-column: 1 / -1; }
+.rayon + .rayon { margin-top: 26px; }
+.rayon summary { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 2px solid var(--craie); cursor: pointer; list-style: none; }
+.rayon summary::-webkit-details-marker { display: none; }
+.rayon summary .logo { width: 26px; height: 26px; flex: none; }
+.rayon h4 { margin: 0; font: 800 1.4rem/1.1 Anybody, sans-serif; }
+.rayon .nombre { color: #c9c6dc; font-size: .95rem; }
+.rayon summary::after { content: ''; width: 9px; height: 9px; margin: 0 6px 0 auto; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; }
+.rayon:not([open]) summary::after { transform: rotate(-45deg); }
 .expose { width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
 .expose:active { cursor: grabbing; }
 /* Sous le texte, le fossile prend toujours la couleur opposée à celle des lettres. */

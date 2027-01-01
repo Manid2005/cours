@@ -7,7 +7,7 @@
     ['#812b92', true], ['#34b2c9'], ['#7fc64e'], ['#fd9a52'], ['#ffe619'], ['#f26c5a'], ['#67a599'], ['#cb8c37'],
   ];
   const S = {
-    archive: M.vide(), magasin: null, edition: false, ouverts: new Set(),
+    archive: M.vide(), magasin: null, edition: false, ouverts: new Set(), replies: new Set(),
     filtre: { texte: '', types: [], favoris: false },
   };
 
@@ -276,10 +276,24 @@
     return h('svg', { class: 'fissure', viewBox: `0 0 ${innerWidth} 26`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, cote(0), cote(innerWidth));
   }
 
+  /* Dans un module, un rayon repliable par type : Cours, TD, TP, Projet, Examen. */
+  function rayons(m, docs, visibles) {
+    return Object.entries(M.TYPES).map(([t, nom]) => {
+      const liste = docs.filter((d) => d.type === t), cle = m.id + t;
+      return liste.length > 0 && h('details', {
+        class: 'rayon', open: !!visibles || !S.replies.has(cle),
+        ontoggle: (e) => { if (!visibles) S.replies[e.currentTarget.open ? 'delete' : 'add'](cle); },
+      }, h('summary', {},
+        h('svg', { class: 'logo', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: M.LOGOS[t] })),
+        h('h4', {}, nom), h('span', { class: 'nombre' }, pluriel(liste.length, 'document'))),
+      h('ul', {}, liste.map((d) => ligneDoc(m, d))));
+    });
+  }
+
   function contenu(m, docs, visibles) {
     const moi = S.magasin.modifiable;
     return [
-      docs.length ? h('div', { class: 'vitrine' }, h('ul', {}, docs.map((d) => ligneDoc(m, d))),
+      docs.length ? h('div', { class: 'vitrine' }, h('div', { class: 'rayons' }, rayons(m, docs, visibles)),
         docs.length > 1 && V.exposer(docs, (id) => ouvrirDoc(docs.find((d) => d.id === id))))
         : h('p', { class: 'cavite-vide' }, moi ? 'Dépose ici tes cours, TD et TP : PDF, code, images, archives.' : 'Ce module ne contient pas de document public.'),
       visibles && docs.length < m.docs.length && h('p', { class: 'doc-info' }, `${pluriel(docs.length, 'document')} sur ${m.docs.length}`),
