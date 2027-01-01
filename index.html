@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; img-src 'self' blob: data: file:; connect-src 'self' https://api.github.com; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Archive de cours, TD et TP, rangée par niveau, semestre et module.">
+<meta name="theme-color" content="#d9ecf2">
+<title>Archive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237fc64e' d='M0 8q8-6 16 0t16 0v10H0z'/%3E%3Cpath fill='%2334b2c9' d='M0 15q8-5 16 0t16 0v10H0z'/%3E%3Cpath fill='%23812b92' d='M0 23q8-5 16 0t16 0v9H0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saut" href="#terrain">Aller aux cours</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="m-cours" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 10H30M8 0V10M23 10V20" stroke="#1d1a33" stroke-width="1.5" fill="none"/></pattern>
+    <pattern id="m-td" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#1d1a33"/><circle cx="9" cy="9" r="1.5" fill="#1d1a33"/></pattern>
+    <pattern id="m-tp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M5 1.5V8.5M1.5 5H8.5M15 11.5V18.5M11.5 15H18.5" stroke="#1d1a33" stroke-width="1.7" fill="none"/></pattern>
+    <pattern id="m-projet" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 12L12 -2M-7 7L7 -7M3 17L17 3" stroke="#1d1a33" stroke-width="1.7" fill="none"/></pattern>
+    <pattern id="m-examen" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M0 5Q5 0 10 5T20 5" stroke="#1d1a33" stroke-width="1.7" fill="none"/></pattern>
+    <pattern id="m-vide" width="60" height="20" patternUnits="userSpaceOnUse"><path d="M6 6H22M36 16H52" stroke="#1d1a33" stroke-width="1.4" fill="none"/></pattern>
+  </defs>
+</svg>
+
+<div id="barre">
+  <input id="recherche" type="search" placeholder="Chercher un cours, un TP, un module" aria-label="Chercher dans l'archive" autocomplete="off">
+  <div id="legende" role="group" aria-label="Filtrer les documents"></div>
+  <div id="outils"></div>
+</div>
+
+<div id="bandeau" hidden></div>
+<header id="surface"></header>
+
+<main id="terrain" tabindex="-1">
+  <div id="forage" aria-hidden="true">
+    <div id="trou"></div><div id="tige"></div>
+    <div id="sonde"><div id="meche"></div></div>
+  </div>
+  <div id="couches"></div>
+</main>
+
+<nav id="carotte" aria-label="Aller à un semestre" hidden></nav>
+<canvas id="grains" aria-hidden="true"></canvas>
+<dialog id="lecteur" aria-labelledby="lecteur-titre"></dialog>
+<dialog id="fiche" aria-labelledby="fiche-titre"></dialog>
+<div id="avis" role="status"></div>
+<noscript>Cette archive a besoin de JavaScript pour s'afficher.</noscript>
+
+<script src="js/model.js"></script>
+<script src="js/stores.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/glyphes.js"></script>
+<script src="js/3d/moteur.js"></script>
+<script src="js/3d/bloc.js"></script>
+<script src="js/3d/fossile.js"></script>
+<script src="js/3d/basalte.js"></script>
+<script src="js/vivant.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
