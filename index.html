@@ -9,9 +9,10 @@
 <meta name="theme-color" content="#d9ecf2">
 <title>Archive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237fc64e' d='M0 8q8-6 16 0t16 0v10H0z'/%3E%3Cpath fill='%2334b2c9' d='M0 15q8-5 16 0t16 0v10H0z'/%3E%3Cpath fill='%23812b92' d='M0 23q8-5 16 0t16 0v9H0z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+<div id="chargement" role="status"><div class="pile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Chargement de l'archive</p></div>
 <a class="saut" href="#terrain">Aller aux cours</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,18 +48,18 @@
 <dialog id="lecteur" aria-labelledby="lecteur-titre"></dialog>
 <dialog id="fiche" aria-labelledby="fiche-titre"></dialog>
 <div id="avis" role="status"></div>
-<noscript>Cette archive a besoin de JavaScript pour s'afficher.</noscript>
+<noscript><style>#chargement { display: none; }</style>Cette archive a besoin de JavaScript pour s'afficher.</noscript>
 
-<script src="js/model.js"></script>
-<script src="js/stores.js"></script>
-<script src="js/terrain.js"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/vendor/glyphes.js"></script>
-<script src="js/3d/moteur.js"></script>
-<script src="js/3d/bloc.js"></script>
-<script src="js/3d/fossile.js"></script>
-<script src="js/3d/basalte.js"></script>
-<script src="js/vivant.js"></script>
-<script src="js/app.js"></script>
+<script src="js/model.js?v=2"></script>
+<script src="js/stores.js?v=2"></script>
+<script src="js/terrain.js?v=2"></script>
+<script src="js/vendor/three.min.js?v=2"></script>
+<script src="js/vendor/glyphes.js?v=2"></script>
+<script src="js/3d/moteur.js?v=2"></script>
+<script src="js/3d/bloc.js?v=2"></script>
+<script src="js/3d/fossile.js?v=2"></script>
+<script src="js/3d/basalte.js?v=2"></script>
+<script src="js/vivant.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

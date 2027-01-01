@@ -120,6 +120,8 @@
     if ([...nom].some((c) => !/\s/.test(c) && !G.g[c])) { lettres.forEach((l) => lettresG.remove(l.g)); lettres = []; nomActuel = null; return false; }
     if (cle === nomActuel) return true;
     nomActuel = cle;
+    // Si la taille change en pleine chute (mobile), les nouvelles lettres tombent aussi.
+    const tomber = !T.calme.matches && (!tombees || lettres.some((l) => l.attente > 0 && !l.g.visible));
     lettres.forEach((l) => { lettresG.remove(l.g); l.m.geometry.dispose(); }); lettres = [];
     const etroit = L < 8, lignes = etroit ? mots : [mots.join(' ')];
     const larg = (s) => [...s].reduce((a, c) => a + (c === ' ' ? G.em * 0.36 : G.g[c][0] * 0.985), 0);
@@ -137,7 +139,7 @@
         const pente = Math.atan((hauteur(X + 0.3, Z) - hauteur(X - 0.3, Z)) / 0.6);
         const l = { g, m, w, cap, base: new THREE.Vector3(X, hauteur(X, Z) + cap / 2 + etage - 0.03, Z), pente, p: new THREE.Vector3(), v: new THREE.Vector3(), r: new THREE.Vector3(), w3: new THREE.Vector3(), etat: 'repos', pres: { x: 0, v: 0 }, attente: 0 };
         m.userData.lettre = l;
-        if (!tombees && !T.calme.matches) { l.p.set((Math.random() - 0.5) * 2, 9 + Math.random() * 2, 0); l.r.set((Math.random() - 0.5) * 2, Math.random() - 0.5, (Math.random() - 0.5) * 2.4); l.etat = 'chute'; l.attente = 0.75 + strates.length * 0.1 + lettres.length * 0.075; l.g.visible = false; }
+        if (tomber) { l.p.set((Math.random() - 0.5) * 2, 9 + Math.random() * 2, 0); l.r.set((Math.random() - 0.5) * 2, Math.random() - 0.5, (Math.random() - 0.5) * 2.4); l.etat = 'chute'; l.attente = 1 + strates.length * 0.1 + lettres.length * 0.075; l.g.visible = false; }
         lettres.push(l); x += w;
       }
     });
@@ -146,7 +148,12 @@
   }
 
   function bougerLettre(l, dt) {
-    if (l.attente > 0) { l.attente -= dt; l.g.visible = l.attente <= 0; return; }
+    if (l.attente > 0) {
+      l.attente -= dt;
+      if (l.etat === 'retour') return; // posée, elle patiente avant de regagner sa place
+      if (l.attente > 0) { l.g.visible = false; return; }
+      l.g.visible = true;
+    }
     if (l.etat === 'chute') {
       l.v.y -= 24 * dt; l.p.addScaledVector(l.v, dt); l.r.addScaledVector(l.w3, dt);
       const x = l.base.x + l.p.x, z = l.base.z + l.p.z, dessus = Math.abs(x) < L / 2 && Math.abs(z) < PROF / 2;
@@ -284,6 +291,9 @@
         if (calme) { s.h.x = s.but; s.y.x = but; s.avance.x = 0; s.lueur.x = +(s === visee); }
         else { if (!(s.attente > 0)) { ressort(s.h, s.but, 70, 9, dt); ressort(s.y, but, 95, 11, dt); } ressort(s.avance, s === visee ? 0.5 : 0, 150, 15, dt); ressort(s.lueur, s === visee ? 1 : 0, 120, 20, dt); }
       });
+      if (montagne) { const b = deroule * (-(n + 1) / 2) * 0.75 + (visee ? -0.16 : 0); calme ? (montagne.y.x = b) : ressort(montagne.y, b, 80, 11, dt); }
+      const bas = strates[n - 1]; // la plus ancienne se pose sur le rocher
+      if (bas && montagne && bas.y.x < montagne.y.x) { bas.y.x = montagne.y.x; bas.y.v = Math.max(bas.y.v, montagne.y.v); }
       // Une strate qui tombe se pose sur la précédente, sans la traverser.
       for (let i = n - 2; i >= 0; i--) { const s = strates[i], d = strates[i + 1]; if (s.y.x < d.y.x) { s.y.x = d.y.x; if (s.v0 !== 1 && s.y.v < -4) { s.v0 = 1; secouer(0.35); } s.y.v = Math.max(s.y.v * -0.12, d.y.v); } }
       strates.forEach((s) => {
@@ -291,7 +301,7 @@
         s.mesh.position.set(0, y + s.y.x, s.avance.x); y -= h;
         for (const m of s.mesh.material) { m.emissive.copy(m.color); m.emissiveIntensity = Math.max(0, s.lueur.x) * 0.3; }
       });
-      if (montagne) { const b = deroule * (-(n + 1) / 2) * 0.75 + (visee ? -0.16 : 0); calme ? (montagne.y.x = b) : ressort(montagne.y, b, 80, 11, dt); montagne.mesh.position.y = y + montagne.y.x; }
+      if (montagne) montagne.mesh.position.y = y + montagne.y.x;
       for (const l of lettres) { if (calme && l.etat !== 'tenue') { l.attente = 0; l.g.visible = true; } bougerLettre(l, dt); }
 
       if (!pointeur.prise) tire *= Math.exp(-dt * 0.9); // le bloc revient doucement de face

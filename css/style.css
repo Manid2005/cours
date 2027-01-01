@@ -278,3 +278,13 @@ dialog[open] { animation: ouvrir .42s cubic-bezier(.2, .9, .3, 1); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
 @media (forced-colors: active) { .eclat { clip-path: none; border: 2px solid; } }
+
+/* Écran de chargement : les strates s'empilent en attendant les scènes 3D */
+#chargement { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--ciel); font-weight: 600; transition: opacity .45s, visibility 0s .45s; }
+#chargement.fini { opacity: 0; visibility: hidden; }
+.pile { display: flex; flex-direction: column-reverse; width: 190px; }
+.pile i { height: 22px; opacity: 0; animation: empiler 2s cubic-bezier(.3, 1.4, .5, 1) infinite; animation-delay: calc(var(--n) * .14s); clip-path: polygon(0 18%, 24% 0, 52% 16%, 78% 2%, 100% 14%, 98% 88%, 70% 100%, 40% 86%, 3% 100%); }
+.pile i:nth-child(1) { --n: 0; background: #812b92; } .pile i:nth-child(2) { --n: 1; background: #34b2c9; } .pile i:nth-child(3) { --n: 2; background: #7fc64e; }
+.pile i:nth-child(4) { --n: 3; background: #fd9a52; } .pile i:nth-child(5) { --n: 4; background: #ffe619; }
+@keyframes empiler { from { opacity: 0; transform: translateY(-90px); } 22%, 78% { opacity: 1; transform: none; } to { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pile i { opacity: 1; animation: none; } }

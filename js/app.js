@@ -817,5 +817,7 @@
     if (e.key === '/' && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('recherche').focus(); }
   });
 
-  demarrer();
+  // Le rideau se lève une fois la première image 3D prête, même si quelque chose échoue.
+  demarrer().catch((e) => { console.error(e); avis("L'archive n'a pas pu s'ouvrir. Recharge la page."); })
+    .finally(() => requestAnimationFrame(() => requestAnimationFrame(() => $('chargement').classList.add('fini'))));
 })();
